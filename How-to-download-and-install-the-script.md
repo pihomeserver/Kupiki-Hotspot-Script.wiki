@@ -5,7 +5,7 @@ As root, execute the following command
 curl https://raw.githubusercontent.com/pihomeserver/Kupiki-Hotspot-Script/master/pihotspot.sh | bash
 ```
 
-## To customize the configuration
+## If you want to customize the configuration
 ### Pre requirements
 You should have `git` installed on your system to get the script
 ```
