@@ -1,3 +1,10 @@
+## One command to use default parameters
+If you don't want to change any parameter in the script, you can run it without cloning the project.
+As root, execute the following command
+```
+curl https://raw.githubusercontent.com/pihomeserver/Kupiki-Hotspot-Script/master/pihotspot.sh | bash
+```
+
 ## Pre requirements
 You should have `git` installed on your system to get the script
 ```
