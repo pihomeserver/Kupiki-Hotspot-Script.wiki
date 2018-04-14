@@ -20,21 +20,8 @@ Here is the list of available parameters
 | AVAHI_INSTALL |Allow to install Avahi. Let you access the hotspot using .local domain. Set value to Y or N|Y|
 | DALORADIUS_INSTALL |Install Daloradius Portal (compatible with FreeRadius 2 only in theory). Highly recommended to administrate users of your hotspot. Set value to Y or N|Y|
 | BLUETOOTH_ENABLED |Enable/Disable embedded Bluetooth. Set value to Y or N|N|
-
-# Enable/Disable fail2ban to protect server from unwanted access
-# Set value to Y or N
-FAIL2BAN_ENABLED="Y"
-# Enable/Disable Netflow logs to log all traffic requests. Must be crossed checked with assigned IP in the radius tables
-# Set value to Y or N
-NETFLOW_ENABLED="Y"
-# Define how long Netflow logs will be stored
-# Sets the max life time for files generated for Netflow monitoring. The supplied maxlife_time accepts values such as 31d, 240H 1.5d etc.
-# Accpeted time scales are w (weeks) d (days) H (hours).
-# A value of 0 disables the max lifetime limit. If no scale is given, H (hours) are assumed.
-# By default data are stored 365 days (value set to 365d)
-NETFLOW_LOGS_DAYS="365d"
-# Enable/Disable MAC authentication
-# Set value to Y or N
-MAC_AUTHENTICATION_ENABLED="N"
-# Password for MAC authentication. Should be changed.
-MAC_AUTHENTICATION_PASSWORD="123456"
+| FAIL2BAN_ENABLED |Enable/Disable fail2ban to protect your server. It will block incoming requests for 10 minutes in case of 3 fails. Set value to Y or N|Y|
+| NETFLOW_ENABLED |Actionvation of the net flow service to monitor traffic by connected users. Must be crossed checked with assigned IP in the radius tables. Set value to Y or N|Y|
+| NETFLOW_LOGS_DAYS |Define how long Netflow logs will be stored. Sets the max life time for files generated for Netflow monitoring. The supplied maxlife_time accepts values such as 31d, 240H 1.5d etc. Accepted time scales are w (weeks) d (days) H (hours). A value of 0 disables the max lifetime limit. If no scale is given, H (hours) are assumed. By default data are stored 365 days (value set to 365d)|365d|
+| MAC_AUTHENTICATION_ENABLED |Enable/Disable MAC authentication for the portal. Meaning that a user is defined by its MAC address and the password will be the defined in the parameter _MAC_AUTHENTICATION_PASSWORD_|N|
+| MAC_AUTHENTICATION_PASSWORD |Password used to create users in case of the MAC authentication has been activated by the parameter _MAC_AUTHENTICATION_ENABLED_| 123456 |
