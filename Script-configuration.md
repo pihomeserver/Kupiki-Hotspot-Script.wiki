@@ -7,38 +7,20 @@ Here is the list of available parameters
 |MYSQL_PASSWORD|Password for user root. The user root is the one set for MySql/MariaDB. Not the root of the system|pihotspot|
 |HOTSPOT_NAME|Name of the hotspot that will be visible for users/customers|pihotspot|
 |HOTSPOT_NETWORK|Network where the hotspot is located **Must be different than the network on your eth0 interface**|192.168.10.0|
-|HOTSPOT_IP|IP of the hotspot **Must be one address on the hotspot network defined by __HOTSPOT_NETWORK __**|192.168.10.1|
+|HOTSPOT_IP|IP of the hotspot **Must be one address on the hotspot network defined by _HOTSPOT_NETWORK_ parameter**|192.168.10.1|
+| WIFI_COUNTRY_CODE |Wi-fi code country. Use [this link](https://www.cisco.com/c/en/us/td/docs/wireless/wcs/3-2/configuration/guide/wcscfg32/wcscod.html) to find yours|FR|
+| FREERADIUS_SECRETKEY |Secret key shared with Coova to allow Coova to request to Freeradius. Should not be changed|\`cat /dev/urandom \| tr -dc 'a-zA-Z0-9' \| fold -w 32 \| head -n 1\`|
+| WAN_INTERFACE |Set IP of the Network interface exposed to Internet (WAN). By default it's eth0 (or long name for Debian 9+). **Take care that it should be a static IP**|\`ip link show \| grep '^[1-9]' \| awk -F ':' '{print $2}' \| awk '{$1=$1};1' \| grep '^e'\`|
+| LAN_INTERFACE |Interface used to create the Hotspot|wlan0|
+| LAN_WIFI_DRIVER |Wifi driver. This script has only be tested with the default driver of the embedded chipset on the Raspberry Pi. If you change it, be sure that Hostapd supports it and then is up and running else you will have no hotspot available| nl80211 |
+| HASERL_INSTALL |Install Haserl (required if you want to use the default Coova Portal). Set value to Y or N|N|
+| HOTSPOT_HTTPS |Use HTTPS to connect to web portal. The script will generate a self signed certificate that will be used to expose the portal. That means that users will have to accept the certificate first before getting an access to the portal. Set value to Y or N|N|
+| CERT_PASSWORD |Password used for the generation of the certificate if you decide to activate the HTTPS for the Hotspot with __HOTSPOT_HTTPS_| pihotspot |
+| CERT_DAYS |Number of days to certify the certificate for the portal (default 2 years) if you decide to activate the HTTPS for the Hotspot with __HOTSPOT_HTTPS_| 730 |
+| AVAHI_INSTALL |Allow to install Avahi. Let you access the hotspot using .local domain. Set value to Y or N|Y|
+| DALORADIUS_INSTALL |Install Daloradius Portal (compatible with FreeRadius 2 only in theory). Highly recommended to administrate users of your hotspot. Set value to Y or N|Y|
+| BLUETOOTH_ENABLED |Enable/Disable embedded Bluetooth. Set value to Y or N|N|
 
-# Wi-fi code country. Use above link to find yours
-# https://www.cisco.com/c/en/us/td/docs/wireless/wcs/3-2/configuration/guide/wcscfg32/wcscod.html
-WIFI_COUNTRY_CODE="FR"
-# Use HTTPS to connect to web portal
-# Set value to Y or N
-HOTSPOT_HTTPS="N"
-# Secret word for FreeRadius
-FREERADIUS_SECRETKEY=`cat /dev/urandom | tr -dc 'a-zA-Z0-9' | fold -w 32 | head -n 1`
-# WAN interface (the one with Internet - default 'eth0' or long name for Debian 9+)
-WAN_INTERFACE=`ip link show | grep '^[1-9]' | awk -F ':' '{print $2}' | awk '{$1=$1};1' | grep '^e'`
-# LAN interface (the one for the hotspot)
-LAN_INTERFACE="wlan0"
-# Wifi driver
-LAN_WIFI_DRIVER="nl80211"
-# Install Haserl (required if you want to use the default Coova Portal)
-# Set value to Y or N
-HASERL_INSTALL="N"
-# Password used for the generation of the certificate
-CERT_PASSWORD="pihotspot"
-# Number of days to certify the certificate for (default 2 years)
-CERT_DAYS="730"
-# Make Avahi optional
-# Set value to Y or N
-AVAHI_INSTALL="Y"
-# Install Daloradius Portal (compatible with FR2 only in theory)
-# Set value to Y or N
-DALORADIUS_INSTALL="Y"
-# Enable/Disable Bluetooth
-# Set value to Y or N
-BLUETOOTH_ENABLED="N"
 # Enable/Disable fail2ban to protect server from unwanted access
 # Set value to Y or N
 FAIL2BAN_ENABLED="Y"
